@@ -271,8 +271,14 @@ bool AmsConnection::ReceiveNotification(const AoEHeader& header)
     {
         auto bytesLeft = header.length();
         uint8_t* buffer = (uint8_t*)malloc(bytesLeft);
+        if (!buffer) {
+            ReceiveJunk(bytesLeft);
+            LOG_WARN("Out of memory receiving notification");
+            return false;
+        }
         Receive(buffer, bytesLeft);
-        customNotificationHandler(buffer, bytesLeft);
+        const AmsAddr source = header.sourceAms();
+        customNotificationHandler(&source, header.targetPort(), buffer, bytesLeft);
         free(buffer);
         return true;
     }

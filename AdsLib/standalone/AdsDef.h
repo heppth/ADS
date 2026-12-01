@@ -378,7 +378,14 @@ struct AdsNotificationHeader {
 typedef void (* PAdsNotificationFuncEx)(const AmsAddr* pAddr, const AdsNotificationHeader* pNotification,
                                         uint32_t hUser);
 
-typedef void (*ReceiveNotificationFunc)(uint8_t* pBuffer, uint32_t length);
+/**
+ * @brief Callback for notifications received via a route registered with AdsAddRoute().
+ * @param[in] pSource AmsNetId and port of the ADS server that sent the notification.
+ * @param[in] targetPort Local AMS port the notification is addressed to (the port the notification was registered on).
+ * @param[in] pBuffer Raw notification data (AdsNotificationStream).
+ * @param[in] length Length of pBuffer in bytes.
+ */
+typedef void (*ReceiveNotificationFunc)(const AmsAddr* pSource, uint16_t targetPort, uint8_t* pBuffer, uint32_t length);
 
 #define ADSSYMBOLFLAG_PERSISTENT    ((uint32_t)(1 << 0))
 #define ADSSYMBOLFLAG_BITVALUE      ((uint32_t)(1 << 1))
